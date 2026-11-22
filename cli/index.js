@@ -55,6 +55,10 @@ const techStack = `
 const projects = `
   ${r.bold("PROJECTS")}
 
+  ${c("◆")} ${link("MyMart", "https://mymart.com.np/")}
+    ${d("Quick-commerce app of Nepal — built & led solo at Hyperce")}
+    ${d("35k+ users · 25k+ Play Store · 12k+ App Store · 200-300 orders/day")}
+    ${d("▸")} ${link("Play Store", "https://play.google.com/store/apps/details?id=com.mymart.mymart")} ${d("·")} ${link("App Store", "https://apps.apple.com/us/app/my-mart-now/id6755923893")}
   ${c("◆")} ${link("Session Relay", "https://github.com/Ryrahul/session-relay")}
     ${d("Hand off agent sessions: Claude Code, OpenCode, Codex")}
     ${d("▸")} ${link("relay.rahulweb.online", "https://relay.rahulweb.online/")} ${d("·")} ${link("npm i -g session-relay", "https://www.npmjs.com/package/session-relay")}

@@ -114,8 +114,24 @@ export default function Home() {
       <section className="mb-10">
         <h2 className="font-medium mb-3">Projects :</h2>
         {projects.map((project) => {
-          const liveUrl =
-            "liveUrl" in project ? (project.liveUrl as string) : undefined;
+          // Secondary links sit after the name in muted text: the repo
+          // (when the name already opens the live product) and app stores.
+          const secondaryLinks: { label: string; href: string }[] = [];
+          if (project.liveUrl && project.url) {
+            secondaryLinks.push({ label: "code", href: project.url });
+          }
+          if (project.playStoreUrl) {
+            secondaryLinks.push({
+              label: "Play Store",
+              href: project.playStoreUrl,
+            });
+          }
+          if (project.appStoreUrl) {
+            secondaryLinks.push({
+              label: "App Store",
+              href: project.appStoreUrl,
+            });
+          }
           return (
             <div key={project.name} className="mb-4 ml-2">
               <p>
@@ -124,25 +140,25 @@ export default function Home() {
                     a visitor should land on the thing, not the source. The
                     repo stays one click away. */}
                 <a
-                  href={liveUrl ?? project.url}
+                  href={project.liveUrl ?? project.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {project.name}
                 </a>
-                {liveUrl && (
-                  <span className="text-zinc-500">
+                {secondaryLinks.map((l) => (
+                  <span key={l.label} className="text-zinc-500">
                     {" · "}
                     <a
-                      href={project.url}
+                      href={l.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-zinc-500"
                     >
-                      code
+                      {l.label}
                     </a>
                   </span>
-                )}
+                ))}
               </p>
               <p className="ml-4 mt-0.5 text-zinc-500 leading-relaxed">
                 {project.description}

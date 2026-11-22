@@ -123,7 +123,25 @@ export const techStack = [
   "pgvector",
 ];
 
-export const projects = [
+export type Project = {
+  name: string;
+  description: string;
+  url?: string;
+  liveUrl?: string;
+  playStoreUrl?: string;
+  appStoreUrl?: string;
+};
+
+export const projects: Project[] = [
+  {
+    name: "MyMart",
+    description:
+      "Quick-commerce app of Nepal, built and led solo at Hyperce — 35k+ users, 25k+ Play Store and 12k+ App Store downloads, 200-300 orders/day.",
+    liveUrl: "https://mymart.com.np/",
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.mymart.mymart",
+    appStoreUrl: "https://apps.apple.com/us/app/my-mart-now/id6755923893",
+  },
   {
     name: "Session Relay",
     description:
