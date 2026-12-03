@@ -110,74 +110,6 @@ export default function Home() {
         </p>
       </section>
 
-      {/* Projects */}
-      <section className="mb-10">
-        <h2 className="font-medium mb-3">Projects :</h2>
-        {projects.map((project) => {
-          // Secondary links sit after the name in muted text: the repo
-          // (when the name already opens the live product) and app stores.
-          const secondaryLinks: { label: string; href: string }[] = [];
-          if (project.liveUrl && project.url) {
-            secondaryLinks.push({ label: "code", href: project.url });
-          }
-          if (project.playStoreUrl) {
-            secondaryLinks.push({
-              label: "Play Store",
-              href: project.playStoreUrl,
-            });
-          }
-          if (project.appStoreUrl) {
-            secondaryLinks.push({
-              label: "App Store",
-              href: project.appStoreUrl,
-            });
-          }
-          return (
-            <div key={project.name} className="mb-4 ml-2">
-              <p>
-                -{" "}
-                {/* The name opens the working product when there is one —
-                    a visitor should land on the thing, not the source. The
-                    repo stays one click away. */}
-                <a
-                  href={project.liveUrl ?? project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {project.name}
-                </a>
-                {secondaryLinks.map((l) => (
-                  <span key={l.label} className="text-zinc-500">
-                    {" · "}
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-zinc-500"
-                    >
-                      {l.label}
-                    </a>
-                  </span>
-                ))}
-              </p>
-              <p className="ml-4 mt-0.5 text-zinc-500 leading-relaxed">
-                {project.description}
-              </p>
-            </div>
-          );
-        })}
-        <p className="mt-2 ml-2 text-zinc-500">
-          More projects at{" "}
-          <a
-            href="https://github.com/Ryrahul?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            github.com/Ryrahul
-          </a>
-        </p>
-      </section>
-
       {/* Open Source Contributions */}
       <section className="mb-10">
         <h2 className="font-medium mb-3">Open Source :</h2>
@@ -275,6 +207,74 @@ export default function Home() {
             />
           </a>
         </div>
+      </section>
+
+      {/* Projects */}
+      <section className="mb-10">
+        <h2 className="font-medium mb-3">Projects :</h2>
+        {projects.map((project) => {
+          // Secondary links sit after the name in muted text: the repo
+          // (when the name already opens the live product) and app stores.
+          const secondaryLinks: { label: string; href: string }[] = [];
+          if (project.liveUrl && project.url) {
+            secondaryLinks.push({ label: "code", href: project.url });
+          }
+          if (project.playStoreUrl) {
+            secondaryLinks.push({
+              label: "Play Store",
+              href: project.playStoreUrl,
+            });
+          }
+          if (project.appStoreUrl) {
+            secondaryLinks.push({
+              label: "App Store",
+              href: project.appStoreUrl,
+            });
+          }
+          return (
+            <div key={project.name} className="mb-4 ml-2">
+              <p>
+                -{" "}
+                {/* The name opens the working product when there is one —
+                    a visitor should land on the thing, not the source. The
+                    repo stays one click away. */}
+                <a
+                  href={project.liveUrl ?? project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {project.name}
+                </a>
+                {secondaryLinks.map((l) => (
+                  <span key={l.label} className="text-zinc-500">
+                    {" · "}
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-zinc-500"
+                    >
+                      {l.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+              <p className="ml-4 mt-0.5 text-zinc-500 leading-relaxed">
+                {project.description}
+              </p>
+            </div>
+          );
+        })}
+        <p className="mt-2 ml-2 text-zinc-500">
+          More projects at{" "}
+          <a
+            href="https://github.com/Ryrahul?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/Ryrahul
+          </a>
+        </p>
       </section>
 
       {/* Education */}
